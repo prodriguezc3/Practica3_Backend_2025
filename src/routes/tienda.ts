@@ -1,7 +1,10 @@
+//todo para los post y get de los productos y carritos
+
 import { Router } from "express";
 import {AuthRequest, verifyToken} from "../middleware/verifyToken";
 import {getDb} from "../mongo";
 import { ObjectId } from "mongodb";
+
 
 const router = Router();
 
@@ -77,7 +80,7 @@ router.put("/cart/add", verifyToken, async (req: AuthRequest, res) => {
     return res.status(404).json({ message: "Product not found" });
   }
 
-  //para ver si hay el error de stoc
+  //para ver si hay el error de stockk
   if (quantity > product.stock) {
     return res.status(400).json({ message: "Insufficient stock" });
   }
